@@ -1,0 +1,135 @@
+:root {
+    --primary-color: #4361ee;
+    --success-color: #06d6a0;
+    --warning-color: #ffd166;
+    --danger-color: #ef476f;
+    --dark-color: #2b2d42;
+    --light-color: #f8f9fa;
+}
+
+body {
+    background-color: #f5f7fb;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important;
+}
+
+.todo-item {
+    border-left: 4px solid #dee2e6;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+.todo-item:hover {
+    background-color: #f8f9fa;
+    transform: translateX(4px);
+}
+
+.todo-item.completed {
+    opacity: 0.8;
+    background-color: #e8f5e8;
+    border-left-color: var(--success-color);
+}
+
+.todo-item.high-priority {
+    border-left-color: var(--danger-color);
+    background-color: #fff5f5;
+}
+
+.todo-item.medium-priority {
+    border-left-color: var(--warning-color);
+    background-color: #fffbf0;
+}
+
+.todo-item.low-priority {
+    border-left-color: var(--success-color);
+    background-color: #f0fff4;
+}
+
+.priority-badge {
+    font-size: 0.7em;
+    padding: 0.25em 0.6em;
+}
+
+.category-badge {
+    font-size: 0.75em;
+    padding: 0.3em 0.7em;
+}
+
+.stats-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 0.5em 1em;
+    border-radius: 20px;
+    font-size: 0.9em;
+}
+
+.btn-action {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease;
+}
+
+.btn-action:hover {
+    transform: scale(1.1);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.todo-item {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding: 0 10px;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+}
+
+/* Scroll personalizado */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Estados de carga */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Iconos animados */
+.fa-spin-hover:hover {
+    animation: fa-spin 1s infinite linear;
+}
